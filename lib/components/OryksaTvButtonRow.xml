@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK: one row of big buttons for the remote. Left and right move along the row
+     (it scrolls to the focused button), OK presses it. The focused button grows, fills with the
+     accent colour and gets a thick ring, so it can be seen from the sofa. -->
+<component name="OryksaTvButtonRow" extends="Group">
+  <interface>
+    <field id="labels" type="array" onChange="OryksaTvButtonRow_Build" />
+    <field id="focusIndex" type="integer" value="0" onChange="OryksaTvButtonRow_Paint" />
+    <!-- The index of the button pressed with OK. -->
+    <field id="selected" type="integer" alwaysNotify="true" />
+    <!-- Width the row may take before it scrolls. -->
+    <field id="viewportWidth" type="float" value="1728" onChange="OryksaTvButtonRow_Build" />
+    <!-- Scale against 1080p. -->
+    <field id="unit" type="float" value="1" onChange="OryksaTvButtonRow_Build" />
+    <field id="surface" type="color" value="0x221C38FF" onChange="OryksaTvButtonRow_Paint" />
+    <field id="textColor" type="color" value="0xFFFFFFFF" onChange="OryksaTvButtonRow_Paint" />
+    <field id="accent" type="color" value="0x6E4BFFFF" onChange="OryksaTvButtonRow_Paint" />
+    <field id="focusColor" type="color" value="0xFFFFFFFF" onChange="OryksaTvButtonRow_Paint" />
+    <!-- Out: the height of the row. -->
+    <field id="rowHeight" type="float" value="0" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaTvButtonRow.brs" />
+</component>

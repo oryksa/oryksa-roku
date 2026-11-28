@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK, piece 3: the phone as the microphone. The TV shows a QR code (show it with
+     OryksaPairingCard), the phone opens the ORYKSA page, and what the person says arrives here as
+     text: observe the text field. For TVs that give no microphone to channels.
+
+     m.phone = CreateObject("roSGNode", "OryksaPhoneVoice")
+     m.phone.tv = m.tv
+     m.phone.observeField("text", "onViewerSaid")
+     m.phone.callFunc("start", {})        ' stopPairing / restart
+-->
+<component name="OryksaPhoneVoice" extends="Node">
+  <interface>
+    <field id="tv" type="node" onChange="OryksaPhoneVoice_OnTv" />
+    <!-- How long each events request waits on the server (long-poll, at most 30 s). -->
+    <field id="pollWaitSec" type="integer" value="25" />
+    <!-- Pause before asking again after a network error. -->
+    <field id="retryPauseMs" type="integer" value="2000" />
+    <!-- Out -->
+    <!-- idle, creating, waiting (QR on screen), paired, listening, phone_left, expired, closed, error. -->
+    <field id="state" type="string" value="idle" />
+    <field id="active" type="boolean" value="false" />
+    <!-- {pairId, code, url, shortUrl, qrPngUrl, expiresIn, expiresAtSec}. -->
+    <field id="pairing" type="assocarray" />
+    <!-- Each text the person said on the phone (also the same text twice). -->
+    <field id="text" type="string" alwaysNotify="true" />
+    <field id="lastText" type="string" value="" />
+    <field id="lastError" type="assocarray" />
+    <function name="start" />
+    <function name="stopPairing" />
+    <function name="restart" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaPhoneVoice.brs" />
+</component>

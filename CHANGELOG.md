@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0
+
+First version of the ORYKSA TV SDK for Roku (BrightScript and SceneGraph), with the same behaviour as the ORYKSA TV SDKs for Flutter and Android. Not yet run on a real Roku: see [NAO-PROVADO.md](NAO-PROVADO.md).
+
+- **Presenter** (`OryksaPresenter`): the AI speaks on screen with the server's voice for the locale and big subtitles. `say` (with `voice: false` for subtitles only, and `whisper`), `sayGenerated` (the AI writes the line through `POST /v1/client/ai`, then she says it), `stopSpeaking`. Texts longer than the server limit (600 characters by default, `rules.presenter_max_chars`) go in pieces, cut at the end of a sentence, then at a comma, then at a space. Subtitles one sentence per line, timed on the length of the voice, or at reading speed without voice. OK and Back stop her; the focus goes back where it was. Events `started`, `ended`, `error`, `speech`, `generated`.
+- **Charging**: every presenter line calls `POST /v1/client/tts` every time (new, repeated or subtitles-only), with `"voice": false` for subtitles only and `"cached": true` + `"voice_rev"` for a line the device already has. A line is shown or played only when `X-ORYKSA-Interactions-Spent` is 1 or more; otherwise error `not_counted` and she stops at that piece. `402 interactions_exhausted` stops her. Charged by the ORYKSA interaction cost table: a spoken line at the voice price, a subtitles-only line at the text price; the exact number comes in the header.
+- **Lines kept on the device**: `tmp:/oryksa_tv_voice/` (`cacheRoot`), key voice revision + locale + whisper + text (SHA-1 file name), at most 300 files.
+- **Assistant panel** (`OryksaAssistant`): the conversation for the remote, full screen or side panel. Questions, buttons (`message`, `phone_voice`, `close`), rules and the 18 texts from `GET /v1/client/agent?locale=` (block `tv`). Typing with the Roku keyboard (`StandardKeyboardDialog`, or `KeyboardDialog` on older systems); only Send sends. Replies read by the presenter when `rules.speak_replies`.
+- **Phone voice** (`OryksaPhoneVoice`, `OryksaPairingCard`): `POST /v1/client/tv/pair`, the events long-poll (`after`, `wait` at most 30 s), `DELETE` on stop; QR from `qr_png_url` (the code when there is none), states waiting, paired, listening, phone left, expired; "Try again".
+- **Session** (`OryksaTv`): public session from the business's public chat token (`POST /v1/public/sessions` with `platform` `roku` and `app_id`), or a session token from the app's server; renewed on 401 or `session_expired`. `platform` is `roku` in every request; header `X-ORYKSA-SDK: roku/1.0.0`.
+- **`ai`** on `OryksaTv`: an AI task of the channel (instructions, input, optional JSON Schema), charged by the ORYKSA interaction cost table.
+- **Simulated server** for tests and the demo (`simulated: true`): never calls ORYKSA, counts nothing.
+- **Demo channel** (`demo/`): Hear the host, Open the assistant, Talk on your phone, Change the language, Subtitles only; simulated unless a chat token is given when packaging; one debug-console line per presenter line with what the server answered.
+- **Off-device tests** (`npm test`), validation with the BrighterScript compiler (`npm run validate`), packaging with sha256 (`npm run package`), and a run of the demo in a community SceneGraph simulator (`npm run sim`).

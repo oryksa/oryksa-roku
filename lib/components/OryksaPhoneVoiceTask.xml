@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK: the phone pairing and its events long-poll, on its own thread.
+     Used by OryksaPhoneVoice; an app does not create it. -->
+<component name="OryksaPhoneVoiceTask" extends="Task">
+  <interface>
+    <field id="tv" type="node" />
+    <field id="command" type="assocarray" alwaysNotify="true" />
+    <field id="pollWaitSec" type="integer" value="25" />
+    <field id="retryPauseMs" type="integer" value="2000" />
+    <!-- Not "state": that is the Task node's own field (init, run, stop, done). -->
+    <field id="phoneState" type="string" value="idle" />
+    <field id="pairing" type="assocarray" />
+    <field id="text" type="string" alwaysNotify="true" />
+    <field id="lastError" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvFake.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvHttp.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaPhoneVoiceTask.brs" />
+</component>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/
+# A real chat token for the demo: never committed.
+demo/config.local.json
+*.log

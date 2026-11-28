@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK: the QR to talk on the phone. The code, the short address and where it
+     stands (waiting, connected, listening, expired), in the server's texts. Starts the phone
+     voice when it gets it (unless autoStart is false). The phone page is from ORYKSA: the TV
+     never needs a microphone. When the pairing ends, a "Try again" button appears; give the
+     card the focus so OK presses it. -->
+<component name="OryksaPairingCard" extends="Group">
+  <interface>
+    <field id="tv" type="node" onChange="OryksaPairingCard_OnTv" />
+    <field id="phoneVoice" type="node" onChange="OryksaPairingCard_OnPhoneVoice" />
+    <field id="autoStart" type="boolean" value="true" />
+    <!-- Scale against 1080p. -->
+    <field id="unit" type="float" value="1" onChange="OryksaPairingCard_Render" />
+    <field id="surface" type="color" value="0x221C38FF" onChange="OryksaPairingCard_Render" />
+    <field id="textColor" type="color" value="0xFFFFFFFF" onChange="OryksaPairingCard_Render" />
+    <field id="muted" type="color" value="0xC4BFD8FF" onChange="OryksaPairingCard_Render" />
+    <field id="accent" type="color" value="0x6E4BFFFF" onChange="OryksaPairingCard_Render" />
+    <field id="focusColor" type="color" value="0xFFFFFFFF" onChange="OryksaPairingCard_Render" />
+    <!-- Out: the size of the card. -->
+    <field id="cardWidth" type="float" value="0" />
+    <field id="cardHeight" type="float" value="0" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaPairingCard.brs" />
+</component>

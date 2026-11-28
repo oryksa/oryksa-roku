@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK, piece 1: the presenter. The AI speaks on screen with the server's voice for
+     the locale and big subtitles. Put it over your screen (as the last child, so it is drawn on
+     top) and set its tv field.
+
+     Every line she says or only shows is charged by the ORYKSA interaction cost table, each
+     time (also a repeated line): a spoken line at the voice price, a subtitles-only line at the
+     text price. The exact number comes in the X-ORYKSA-Interactions-Spent header, and a line
+     the server did not count is not shown.
+
+     m.presenter.callFunc("say", {text: "Hello!"})              ' or just "Hello!"
+     m.presenter.callFunc("say", {text: "Read this.", voice: false})   ' subtitles only
+     m.presenter.callFunc("sayGenerated", {instructions: "Announce round 2.", input: "Round 2"})
+     m.presenter.callFunc("stopSpeaking", {})
+-->
+<component name="OryksaPresenter" extends="Group">
+  <interface>
+    <field id="tv" type="node" onChange="OryksaPresenter_OnTv" />
+    <!-- While she speaks she holds the focus: OK and Back stop her, and the focus goes back
+         where it was. false: she never takes the focus (call handleKey from your onKeyEvent). -->
+    <field id="remoteSkips" type="boolean" value="true" />
+    <!-- Keeps the photo and the name on screen when she is quiet. -->
+    <field id="showWhenIdle" type="boolean" value="false" onChange="OryksaPresenter_Render" />
+    <!-- The size of your channel's screen (1920x1080 for ui_resolutions=fhd, 1280x720 for hd). -->
+    <field id="screenWidth" type="float" value="1920" onChange="OryksaPresenter_Layout" />
+    <field id="screenHeight" type="float" value="1080" onChange="OryksaPresenter_Layout" />
+    <!-- Colours (0xRRGGBBAA). -->
+    <field id="surface" type="color" value="0x221C38FF" onChange="OryksaPresenter_Render" />
+    <field id="textColor" type="color" value="0xFFFFFFFF" onChange="OryksaPresenter_Render" />
+    <field id="accent" type="color" value="0x6E4BFFFF" onChange="OryksaPresenter_Render" />
+    <field id="subtitleBackground" type="color" value="0x000000FF" onChange="OryksaPresenter_Render" />
+
+    <!-- Out -->
+    <!-- idle, preparing (getting the voice) or speaking. -->
+    <field id="phase" type="string" value="idle" />
+    <field id="busy" type="boolean" value="false" />
+    <!-- The subtitle on screen now, and the whole text she is saying. -->
+    <field id="line" type="string" value="" />
+    <field id="text" type="string" value="" />
+    <!-- She starts speaking (lower your music or video) / she stopped. -->
+    <field id="started" type="boolean" alwaysNotify="true" />
+    <field id="ended" type="boolean" alwaysNotify="true" />
+    <!-- Errors {status, code, message}: network, interactions_exhausted (402), not_counted
+         (the server did not count the line, so it was not shown)... -->
+    <field id="error" type="assocarray" alwaysNotify="true" />
+    <!-- What the server answered for each line: {voice, cachedRev, status, locale, voiceRev,
+         voiceStatus, interactionsSpent, bytes, chars, errorCode}. -->
+    <field id="speech" type="assocarray" alwaysNotify="true" />
+    <!-- The text the AI wrote for sayGenerated: {id, ok, text}. -->
+    <field id="generated" type="assocarray" alwaysNotify="true" />
+
+    <function name="say" />
+    <function name="sayGenerated" />
+    <function name="stopSpeaking" />
+    <function name="handleKey" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaPresenter.brs" />
+  <children>
+    <Audio id="oryksaAudio" />
+  </children>
+</component>

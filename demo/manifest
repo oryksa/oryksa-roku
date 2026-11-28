@@ -1,0 +1,8 @@
+title=ORYKSA TV Demo
+subtitle=ORYKSA TV SDK demo (a test channel)
+major_version=1
+minor_version=0
+build_version=0
+ui_resolutions=fhd
+splash_color=#0E0B1A
+splash_min_time=0

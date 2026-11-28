@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK: the presenter's work (network, kept lines, voice), on its own thread.
+     Used by OryksaPresenter; an app does not create it. -->
+<component name="OryksaPresenterTask" extends="Task">
+  <interface>
+    <!-- In -->
+    <field id="tv" type="node" />
+    <field id="audio" type="node" />
+    <field id="command" type="assocarray" alwaysNotify="true" />
+    <!-- Out -->
+    <field id="phase" type="string" value="idle" />
+    <field id="line" type="string" value="" />
+    <field id="text" type="string" value="" />
+    <field id="started" type="boolean" alwaysNotify="true" />
+    <field id="ended" type="boolean" alwaysNotify="true" />
+    <field id="error" type="assocarray" alwaysNotify="true" />
+    <field id="speech" type="assocarray" alwaysNotify="true" />
+    <field id="generated" type="assocarray" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvFake.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvHttp.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaPresenterTask.brs" />
+</component>

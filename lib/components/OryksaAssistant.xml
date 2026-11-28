@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK, piece 2: the assistant panel. A conversation with the AI driven only by the
+     remote (arrows, OK, Back), with big letters and a focus that can be seen from the sofa. The
+     questions, buttons, rules and every text come from the server in the chosen language; the
+     person can also talk on the phone (QR) or type with the Roku keyboard. Replies are read by
+     the presenter when the server allows it (rules.speak_replies).
+
+     m.panel = CreateObject("roSGNode", "OryksaAssistant")
+     m.panel.tv = m.tv
+     m.panel.presenter = m.presenter        ' optional: reads the replies
+     m.panel.phoneVoice = m.phone           ' optional: the panel makes its own
+     m.panel.observeField("closed", "onPanelClosed")   ' Back: remove it, give the focus back
+     m.top.appendChild(m.panel)
+     m.panel.setFocus(true)
+-->
+<component name="OryksaAssistant" extends="Group">
+  <interface>
+    <field id="tv" type="node" onChange="OryksaAssistant_OnTv" />
+    <field id="presenter" type="node" onChange="OryksaAssistant_OnPresenter" />
+    <field id="phoneVoice" type="node" onChange="OryksaAssistant_OnPhoneVoice" />
+    <!-- The screen the person is on in your channel ({screen, title, items}), sent with each message. -->
+    <field id="appContext" type="assocarray" />
+    <!-- A panel on the right instead of the whole screen. -->
+    <field id="sidePanel" type="boolean" value="false" onChange="OryksaAssistant_Layout" />
+    <field id="screenWidth" type="float" value="1920" onChange="OryksaAssistant_Layout" />
+    <field id="screenHeight" type="float" value="1080" onChange="OryksaAssistant_Layout" />
+    <field id="background" type="color" value="0x0E0B1AFF" onChange="OryksaAssistant_Repaint" />
+    <field id="surface" type="color" value="0x221C38FF" onChange="OryksaAssistant_Repaint" />
+    <field id="textColor" type="color" value="0xFFFFFFFF" onChange="OryksaAssistant_Repaint" />
+    <field id="muted" type="color" value="0xC4BFD8FF" onChange="OryksaAssistant_Repaint" />
+    <field id="accent" type="color" value="0x6E4BFFFF" onChange="OryksaAssistant_Repaint" />
+    <field id="focusColor" type="color" value="0xFFFFFFFF" onChange="OryksaAssistant_Repaint" />
+    <!-- Out: Back or the close button. Remove the panel and give the focus back. -->
+    <field id="closed" type="boolean" alwaysNotify="true" />
+    <function name="closePanel" />
+    <function name="sendMessage" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaAssistant.brs" />
+</component>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The demo screen: Hear the host / Open the assistant / Talk on your phone / Change the
+     language / Subtitles only. A TEST channel: technical values go to the debug console only. -->
+<component name="DemoScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/DemoStrings.brs" />
+  <script type="text/brightscript" uri="pkg:/components/DemoScene.brs" />
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" color="0x0E0B1AFF" />
+    <Label id="title" translation="[96,54]" width="1728" color="0xFFFFFFFF" />
+    <Rectangle id="simBox" translation="[96,130]" height="48" color="0xB45309FF" visible="false" />
+    <Label id="simLabel" translation="[116,136]" height="36" color="0xFFFFFFFF" vertAlign="center" visible="false" />
+    <Label id="localeLabel" translation="[96,204]" width="1728" color="0xFFFFFFB3" />
+    <Label id="phoneLabel" translation="[96,250]" width="1728" color="0xFFFFFFB3" />
+    <OryksaTvButtonRow id="buttons" translation="[96,330]" viewportWidth="1728" />
+    <Group id="overlay" visible="false">
+      <Rectangle id="overlayDim" width="1920" height="1080" color="0x000000B0" />
+      <OryksaPairingCard id="card" />
+      <Label id="simHint" width="1728" horizAlign="center" color="0xFFFFFFB3" visible="false" />
+    </Group>
+    <OryksaPresenter id="presenter" />
+  </children>
+</component>

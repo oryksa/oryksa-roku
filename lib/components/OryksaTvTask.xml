@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK: one HTTPS job on its own thread (configuration, chat, client.ai, unpair).
+     Used by the pieces; an app does not need to create it. -->
+<component name="OryksaTvTask" extends="Task">
+  <interface>
+    <field id="tv" type="node" />
+    <field id="job" type="assocarray" />
+    <field id="cancel" type="boolean" alwaysNotify="true" />
+    <field id="result" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvFake.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvHttp.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaTvTask.brs" />
+</component>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ORYKSA TV SDK: the TV pieces of one channel (settings, session token, the configuration
+     from the server). Create one, keep it while the channel runs, and give it to the pieces
+     (OryksaPresenter, OryksaAssistant, OryksaPhoneVoice, OryksaPairingCard) in their tv field. -->
+<component name="OryksaTv" extends="Node">
+  <interface>
+    <!-- The session (S4). Either chatToken: the business's PUBLIC chat token (ORYKSA >
+         Connectors > Website chat; no secret key), or clientToken: a session token oryk_cs_...
+         made by YOUR server with POST /v1/sessions. Never put the secret API key in a channel. -->
+    <field id="chatToken" type="string" value="" />
+    <field id="clientToken" type="string" value="" />
+    <!-- Set to true when the token from your server expired: set a new clientToken
+         (the SDK waits tokenWaitMs for it). -->
+    <field id="tokenNeeded" type="boolean" alwaysNotify="true" />
+    <field id="tokenWaitMs" type="integer" value="15000" />
+    <field id="baseUrl" type="string" value="https://api.oryksa.com/v1" />
+    <field id="platform" type="string" value="roku" />
+    <!-- Sent as app_id with the public session: the business can allow your channel. A filter
+         only; the strong protection is a token from your own server. -->
+    <field id="appId" type="string" value="" />
+    <!-- Keep it on the device (registry) to keep the conversation between launches. -->
+    <field id="conversationId" type="string" value="" />
+    <field id="customerName" type="string" value="" />
+    <!-- The language of your screen (BCP-47, for example pt-BR); by default the device's.
+         Changing it reads the configuration again. -->
+    <field id="locale" type="string" value="" onChange="OryksaTvHub_OnLocale" />
+    <field id="timeoutMs" type="integer" value="60000" />
+    <!-- SIMULATED server (tests and demos): nothing leaves the device, nothing is counted. -->
+    <field id="simulated" type="boolean" value="false" />
+    <!-- Where the lines already said are kept. -->
+    <field id="cacheRoot" type="string" value="tmp:/oryksa_tv_voice/" />
+
+    <!-- S2: the configuration from the server (GET /client/agent?locale=, block tv). -->
+    <field id="config" type="assocarray" />
+    <field id="configLocale" type="string" value="" />
+    <field id="configAtSec" type="integer" value="0" />
+    <field id="configTtlSec" type="integer" value="600" />
+    <field id="configError" type="assocarray" alwaysNotify="true" />
+
+    <!-- client.ai: each answer of ai() arrives here ({id, ok, text, json, interactionsSpent, error}). -->
+    <field id="aiResult" type="assocarray" alwaysNotify="true" />
+
+    <!-- State of the simulated server. -->
+    <field id="simState" type="assocarray" />
+
+    <function name="loadConfig" />
+    <function name="markConfigStale" />
+    <function name="ai" />
+    <function name="getText" />
+    <function name="simulatePhone" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvLogic.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvFake.brs" />
+  <script type="text/brightscript" uri="pkg:/components/oryksa/OryksaTvUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OryksaTv.brs" />
+</component>

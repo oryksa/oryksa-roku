@@ -8,6 +8,7 @@
   "scripts": {
     "test": "node tools/run-tests.js",
     "validate": "node tools/validate.js",
+    "live": "node tools/run-live.js",
     "package": "node tools/package.js",
     "sim": "node tools/package.js && node tools/sim-shots.js",
     "check": "npm test && npm run validate && npm run package"

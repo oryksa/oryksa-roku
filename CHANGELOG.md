@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Live test against the real ORYKSA server, off the Roku** (`npm run live`, opt-in: `ORYKSA_LIVE=1` and `ORYKSA_TV_TOKEN_FILE` with the public chat token of a TEST account; it spends interactions). It runs the library's own code (the HTTPS requests, the charging gate, the kept lines and the presenter Task's device side) with the community interpreter `brs-node` (a dev tool, not a Roku): a new line, the same line again (sent as cached) and a subtitles-only line, each charged by the ORYKSA interaction cost table. The token goes through a temporary folder mounted as `ext1:` and deleted at the end, never on a command line or in a log. `tools/live-xhr-fix.js` makes `brs-node` 2.6.2 send a body file as its bytes, as a Roku does (it sent a serialized Buffer). Nothing in the library changes. Still not run on a real Roku: see [NAO-PROVADO.md](NAO-PROVADO.md).
+
 ## 1.0.0
 
 First version of the ORYKSA TV SDK for Roku (BrightScript and SceneGraph), with the same behaviour as the ORYKSA TV SDKs for Flutter and Android. Not yet run on a real Roku: see [NAO-PROVADO.md](NAO-PROVADO.md).
